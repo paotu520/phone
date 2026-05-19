@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no, viewport-fit=cover">
+    <title>章鱼先生过生日 · 趣味绘本游戏</title>
+    <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' 'self' https:; style-src 'unsafe-inline'; img-src 'self' data: https://hm.baidu.com; media-src 'self'; connect-src 'self' https://hm.baidu.com; font-src 'self'; object-src 'none'; worker-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none';">
+    <meta http-equiv="X-Content-Type-Options" content="nosniff">
+    <meta http-equiv="X-Frame-Options" content="DENY">
+    <meta name="referrer" content="strict-origin-when-cross-origin">
+    <style>
+        * { font-family: 'Comic Neue', 'Comic Sans MS', 'Chalkboard SE', '幼圆', 'Yuanti SC', sans-serif; box-sizing: border-box; margin: 0; padding: 0; -webkit-tap-highlight-color: transparent; }
+        body { background-color: #4a3729; min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 2vh 2vw; overflow-x: hidden; }
+        #start-screen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: linear-gradient(145deg, #8b6f4c 0%, #5e3e2b 100%); display: flex; align-items: center; justify-content: center; z-index: 30; transition: opacity 0.6s ease; overflow: hidden; }
+        .bg-star { position: absolute; color: #ffecaa; font-size: 2rem; animation: twinkle 3s infinite alternate; pointer-events: none; }
+        @keyframes twinkle { 0% { opacity: 0.3; transform: scale(0.8); } 100% { opacity: 1; transform: scale(1.3); } }
+        .bg-circle { position: absolute; background: rgba(200, 150, 100, 0.25); border-radius: 50%; pointer-events: none; animation: floatCircle 10s infinite ease-in-out; }
+        @keyframes floatCircle { 0% { transform: translateY(0) scale(1); opacity: 0.3; } 50% { transform: translateY(-30px) scale(1.2); opacity: 0.6; } 100% { transform: translateY(0) scale(1); opacity: 0.3; } }
+        .bg-dot { position: absolute; width: 15px; height: 15px; background: #ffd58c; border-radius: 50%; opacity: 0.4; animation: dotFloat 8s infinite alternate; pointer-events: none; }
+        @keyframes dotFloat { 0% { transform: translateY(0); } 100% { transform: translateY(-20px); } }
+        .star1 { top: 8%; left: 5%; animation-delay: 0s; } .star2 { top: 15%; right: 8%; animation-delay: 0.8s; } .star3 { bottom: 10%; left: 8%; animation-delay: 1.3s; } .star4 { bottom: 20%; right: 10%; animation-delay: 0.3s; }
+        .circle1 { width: 120px; height: 120px; top: 5%; right: 15%; background: rgba(180, 130, 80, 0.2); animation-duration: 14s; }
+        .circle2 { width: 80px; height: 80px; bottom: 15%; left: 5%; background: rgba(200, 160, 100, 0.25); animation-duration: 9s; animation-delay: 1s; }
+        .circle3 { width: 200px; height: 200px; top: 30%; left: 20%; background: rgba(160, 120, 70, 0.15); animation-duration: 18s; animation-delay: 0.5s; }
+        .dot1 { top: 20%; left: 30%; animation-duration: 6s; } .dot2 { top: 60%; right: 25%; animation-duration: 7s; animation-delay: 0.5s; } .dot3 { bottom: 10%; left: 40%; animation-duration: 5s; animation-delay: 1s; } .dot4 { top: 40%; right: 40%; animation-duration: 8s; animation-delay: 0.2s; }
+        .start-card { background: #f5e6d3; width: 850px; max-width: 90vw; border-radius: 80px 80px 40px 40px; padding: 40px 40px 60px; box-shadow: 0 25px 35px rgba(0,0,0,0.5), 0 0 0 6px #dbbc87, 0 0 0 12px #b39267; border: 2px solid #ffefd0; position: relative; z-index: 2; display: flex; flex-direction: row; align-items: center; gap: 30px; animation: cardEnter 1s ease-out; }
+        @keyframes cardEnter { 0% { transform: scale(0.7) rotate(-3deg); opacity: 0; } 100% { transform: scale(1) rotate(0); opacity: 1; } }
+        .octopus-image { flex: 6; min-width: 180px; aspect-ratio: 1/1; background: #d9b382; border-radius: 50%; box-shadow: 0 12px 0 #8b6f50, 0 18px 25px rgba(0,0,0,0.4); display: flex; align-items: center; justify-content: center; border: 6px solid #ffddb0; animation: octopusFloat 3s infinite ease-in-out; cursor: pointer; transition: 0.2s; overflow: hidden; }
+        .octopus-image:hover { transform: scale(1.05); box-shadow: 0 15px 0 #8b6f50, 0 25px 30px rgba(0,0,0,0.5); } .octopus-image:active { transform: scale(0.95); }
+        @keyframes octopusFloat { 0% { transform: translateY(0px); } 50% { transform: translateY(-15px); } 100% { transform: translateY(0px); } }
+        .octopus-image img { width: 100%; height: 100%; object-fit: cover; display: block; }
+        .right-content { flex: 4; text-align: center; display: flex; flex-direction: column; align-items: center; gap: 20px; }
+        .right-content h1 { font-size: 3.5rem; color: #5a3e2b; text-shadow: 4px 4px 0 #e7cba5, 6px 6px 0 rgba(0,0,0,0.1); margin: 0; animation: titlePop 1.2s ease; white-space: nowrap; }
+        @keyframes titlePop { 0% { transform: scale(0.5); opacity: 0; } 80% { transform: scale(1.1); } 100% { transform: scale(1); opacity: 1; } }
+        .right-content p { font-size: 1.6rem; color: #7b5f47; margin: 0; font-style: italic; background: #fbe9d2; display: inline-block; padding: 10px 30px; border-radius: 50px; box-shadow: 0 5px 0 #b39267; }
+        .icon-play-btn { background: #c9a87c; border: none; width: 100px; height: 100px; border-radius: 50%; box-shadow: 0 8px 0 #7a5d44, 0 10px 20px rgba(0,0,0,0.3); cursor: pointer; transition: 0.1s linear; border: 3px solid #fbe6b0; display: flex; align-items: center; justify-content: center; animation: buttonGlow 2s infinite; padding: 0; }
+        .icon-play-btn:active { transform: translateY(8px); box-shadow: 0 0 0 #7a5d44, 0 5px 15px rgba(0,0,0,0.3); }
+        .icon-play-btn::after { content: ""; display: block; width: 0; height: 0; border-left: 30px solid #4f3a28; border-top: 20px solid transparent; border-bottom: 20px solid transparent; margin-left: 8px; }
+        @keyframes buttonGlow { 0% { box-shadow: 0 8px 0 #7a5d44, 0 0 15px #ffd58c; } 50% { box-shadow: 0 8px 0 #7a5d44, 0 0 30px #ffb457; } 100% { box-shadow: 0 8px 0 #7a5d44, 0 0 15px #ffd58c; } }
+        #tv-page { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: #7c5f48; display: flex; align-items: center; justify-content: center; z-index: 25; transition: opacity 0.5s; opacity: 0; pointer-events: none; padding: 5vh 5vw; }
+        #tv-page.show { opacity: 1; pointer-events: all; }
+        .tv-set { background: #a58362; width: 80vw; max-width: 1300px; border-radius: 70px 70px 40px 40px; padding: 3vh 3vw 4vh; box-shadow: 0 30px 30px rgba(0,0,0,0.6), 0 0 0 8px #e0c298, 0 0 0 12px #7c6045; position: relative; border: 3px solid #fbe1b0; }
+        .tv-antenna { position: absolute; top: -40px; left: 50%; transform: translateX(-50%); width: 10px; height: 50px; background: #cdb28b; border-radius: 20px 20px 0 0; box-shadow: 0 -5px 0 #9f855f; }
+        .tv-antenna::before, .tv-antenna::after { content: ""; position: absolute; top: -20px; width: 30px; height: 8px; background: #cdb28b; border-radius: 20px; box-shadow: 0 -3px 0 #9f855f; }
+        .tv-antenna::before { left: -30px; transform: rotate(-30deg); } .tv-antenna::after { right: -30px; transform: rotate(30deg); }
+        .tv-screen { background: #392f26; border-radius: 40px; padding: 20px; border: 8px solid #6f543b; box-shadow: inset 0 0 0 4px #b39772; }
+        .video-container { background: #231f1a; border-radius: 30px; overflow: hidden; aspect-ratio: 16 / 9; display: flex; align-items: center; justify-content: center; border: 3px solid #dab786; }
+        .video-container video { width: 100%; height: 100%; object-fit: cover; background: #5a4d3a; }
+        .tv-controls { margin-top: 25px; display: flex; align-items: center; justify-content: space-between; }
+        .knob { width: 60px; height: 60px; background: #c2a179; border-radius: 50%; border: 5px solid #7b6242; box-shadow: 0 5px 0 #4f3f2b; }
+        .enter-btn { background: #f7cf9b; border: none; font-size: 2rem; font-weight: bold; padding: 15px 40px; border-radius: 50px; box-shadow: 0 8px 0 #ab7e55, 0 8px 15px rgba(0,0,0,0.3); cursor: pointer; transition: 0.1s; border: 3px solid #ffdfaa; letter-spacing: 2px; color: #3f2e1c; min-width: 44px; min-height: 44px; }
+        .enter-btn:active { transform: translateY(8px); box-shadow: 0 0 0 #ab7e55, 0 5px 15px rgba(0,0,0,0.3); }
+        #game-interface { width: 90%; max-width: 1400px; min-height: 80vh; background-color: #b2916e; border-radius: 48px; box-shadow: 0 30px 40px rgba(0,0,0,0.4), 0 0 0 8px #e7cfb0; display: flex; flex-wrap: wrap; overflow: hidden; opacity: 0; transform: scale(0.96); transition: opacity 0.5s, transform 0.5s; pointer-events: none; margin: 0 auto; }
+        #game-interface.show { opacity: 1; transform: scale(1); pointer-events: all; }
+        .left-panel { width: 20%; background: #8b6f50; padding: 3vh 0.8vw; border-right: 5px solid #e6cdab; display: flex; flex-direction: column; gap: 1.5vh; justify-content: space-around; }
+        .nav-item { background: #efdbc1; border-radius: 50px 20px 20px 50px; padding: 1.2vh 0.5vw; font-size: 1.3rem; font-weight: 700; color: #4f3a28; box-shadow: 0 6px 0 #6b4f38, 0 8px 12px rgba(0,0,0,0.2); cursor: pointer; transition: 0.1s ease; border: 2px solid #fef1da; display: flex; align-items: center; justify-content: center; gap: 8px; text-align: center; flex: 1; min-height: 55px; white-space: nowrap; }
+        .nav-item span { font-size: 1.6rem; } .nav-item.active { background: #ffcf9a; transform: translateY(3px); box-shadow: 0 3px 0 #6b4f38, 0 8px 12px rgba(0,0,0,0.2); border-color: #ffb882; }
+        .right-panel { width: 80%; background: #f8ecd9; padding: 24px 22px; display: flex; flex-direction: column; min-height: 70vh; }
+        .game-header { font-size: 2.4rem; font-weight: 800; color: #5c3f2a; border-bottom: 5px dotted #bb9b78; padding-bottom: 12px; margin-bottom: 24px; text-shadow: 2px 2px 0 #eddbbd; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; }
+        .back-btn { background: #c5a67a; border: none; font-size: 1.4rem; padding: 10px 20px; border-radius: 50px; font-weight: 600; color: #2e1f14; box-shadow: 0 5px 0 #7d5f43; cursor: pointer; transition: 0.08s; border: 2px solid #edd5b0; white-space: nowrap; min-width: 44px; min-height: 44px; }
+        .back-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #7d5f43; } .back-btn.highlight { animation: pulse 1s infinite; }
+        @keyframes pulse { 0% { transform: scale(1); background-color: #c5a67a; } 50% { transform: scale(1.05); background-color: #f7cf9b; box-shadow: 0 5px 0 #7d5f43, 0 0 15px gold; } 100% { transform: scale(1); background-color: #c5a67a; } }
+        .pip-container { background: #a58362; border-radius: 30px; padding: 12px 15px; margin-bottom: 20px; box-shadow: 0 8px 0 #7c6045, 0 5px 15px rgba(0,0,0,0.3); border: 3px solid #e0c298; display: flex; align-items: center; gap: 15px; flex-wrap: wrap; }
+        .pip-video { width: 220px; border-radius: 16px; border: 3px solid #dab786; background: #231f1a; box-shadow: inset 0 0 0 2px #b39772; max-width: 100%; }
+        .pip-info { display: flex; flex-direction: column; gap: 8px; } .pip-title { font-size: 1.3rem; color: #2e1f14; font-weight: bold; text-shadow: 1px 1px 0 #e7cba5; background: #efdbc1; padding: 4px 15px; border-radius: 40px; display: inline-block; border: 2px solid #cfa776; }
+        .pip-controls { display: flex; gap: 10px; flex-wrap: wrap; } .pip-btn { background: #c9a87c; border: none; border-radius: 50%; width: 44px; height: 44px; box-shadow: 0 5px 0 #7a5d44; cursor: pointer; font-size: 1.4rem; border: 2px solid #fbe6b0; transition: 0.05s linear; display: flex; align-items: center; justify-content: center; color: #3f2e1c; }
+        .pip-btn:active { transform: translateY(5px); box-shadow: none; } .pip-btn.volume { font-size: 1.2rem; }
+        .game-area { flex: 1; background: #fef7ed; border-radius: 40px; padding: 25px 20px; box-shadow: inset 0 0 0 2px #ecdbba, 0 10px 15px rgba(99,67,41,0.2); overflow-y: auto; display: flex; flex-direction: column; position: relative; }
+        .game-card { background: #fcf3e1; border: 4px solid #cfa776; border-radius: 30px; width: 180px; height: 180px; box-shadow: 0 8px 0 #af8c64; cursor: pointer; transition: 0.08s linear; display: flex; align-items: center; justify-content: center; padding: 10px; margin: 0; flex-shrink: 0; user-select: none; touch-action: manipulation; }
+        .game-card:active { transform: translateY(6px); box-shadow: 0 2px 0 #af8c64; } .game-card.active { background: #ffdbb5; border-color: #c07d41; box-shadow: 0 0 0 4px #ffb462, 0 6px 0 #9e6d40; }
+        .game-card.matched { background: #b7d7b0; border-color: #50805a; box-shadow: 0 0 0 4px #7fb07f, 0 6px 0 #3f7043; text-decoration: line-through 2px #1b4c1e; opacity: 0.8; pointer-events: none; filter: grayscale(0.2); }
+        .game-card.matched::after { content: " ✓"; font-size: 2.5rem; font-weight: bold; color: #1d6320; margin-left: 5px; }
+        .animal-img, .fruit-img { width: 130px; height: 130px; object-fit: contain; pointer-events: none; }
+        .game-card .fruit-multiple { display: flex; flex-wrap: wrap; gap: 6px; justify-content: center; align-items: center; } .game-card .fruit-multiple img { width: 60px; height: 60px; object-fit: contain; } .game-card .digit-card { font-size: 5rem; font-weight: bold; line-height: 1; }
+        .clock-card-content { display: flex; flex-direction: column; align-items: center; justify-content: center; } .clock-emoji { font-size: 4rem; line-height: 1; } .clock-time { font-size: 1.4rem; font-weight: bold; color: #5a3e2b; margin-top: 8px; }
+        .row-container { display: flex; flex-wrap: nowrap; gap: 20px; overflow-x: auto; padding: 10px 5px 15px; margin: 15px 0; scrollbar-width: thin; scrollbar-color: #c5a67a #efdbbf; -webkit-overflow-scrolling: touch; }
+        .row-container::-webkit-scrollbar { height: 8px; } .row-container::-webkit-scrollbar-track { background: #efdbbf; border-radius: 10px; } .row-container::-webkit-scrollbar-thumb { background: #c5a67a; border-radius: 10px; }
+        .instruction-text { background: rgba(180, 140, 100, 0.5); padding: 12px 25px; border-radius: 60px; font-size: 1.4rem; color: #3d2b1a; text-align: center; margin: 10px auto 15px; width: fit-content; max-width: 90%; box-shadow: 0 4px 0 #8b6f50; backdrop-filter: blur(2px); border: 1px solid #dbb58b; }
+        .brown-arrow-btn { background: #c5a67a; border: none; font-size: 3rem; width: 80px; height: 80px; border-radius: 50%; box-shadow: 0 8px 0 #7a5d44, 0 10px 20px rgba(0,0,0,0.3); cursor: pointer; transition: 0.1s; border: 3px solid #edd5b0; display: flex; align-items: center; justify-content: center; margin: 20px auto 0; color: #2e1f14; }
+        .brown-arrow-btn:active { transform: translateY(8px); box-shadow: 0 0 0 #7a5d44, 0 5px 15px rgba(0,0,0,0.3); }
+        .error-flash { animation: shake 0.15s 2; background-color: #ffb0a0 !important; } @keyframes shake { 0% { transform: translateX(0); } 25% { transform: translateX(6px); } 75% { transform: translateX(-6px); } 100% { transform: translateX(0); } }
+        .celebrate { animation: celebrate 0.4s ease; } @keyframes celebrate { 0% { transform: scale(1); } 25% { transform: scale(1.1) rotate(2deg); background-color: #ffe68f; } 50% { transform: scale(1.2) rotate(-2deg); background-color: #ffd966; box-shadow: 0 0 20px gold; } 75% { transform: scale(1.1) rotate(2deg); } 100% { transform: scale(1); } }
+        .reset-btn { background: #c5a67a; border: none; font-size: 1.4rem; padding: 14px 28px; border-radius: 50px; font-weight: 600; color: #2e1f14; margin-top: 28px; box-shadow: 0 5px 0 #7d5f43; cursor: pointer; transition: 0.08s; border: 2px solid #edd5b0; width: fit-content; align-self: center; min-width: 44px; min-height: 44px; }
+        .reset-btn:active { transform: translateY(5px); box-shadow: 0 1px 0 #7d5f43; } .flex-center { display: flex; justify-content: center; }
+        .congrats-message { text-align: center; font-size: 1.8rem; color: #b3540c; margin-bottom: 15px; animation: fadeInOut 2s infinite; } @keyframes fadeInOut { 0% { opacity: 0.5; } 50% { opacity: 1; text-shadow: 0 0 10px gold; } 100% { opacity: 0.5; } }
+        .confetti-container { position: fixed; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 100; overflow: hidden; } .confetti { position: absolute; font-size: 2rem; animation: fall linear forwards; color: #ffd966; } @keyframes fall { 0% { transform: translateY(-10vh) rotate(0deg); opacity: 1; } 100% { transform: translateY(110vh) rotate(720deg); opacity: 0; } }
+        .order-top { height: 70%; min-height: 300px; display: flex; flex-direction: column; } .order-slots { display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; align-items: center; flex: 1; }
+        .slot-card { background: #fcf3e1; border: 4px dashed #cfa776; border-radius: 30px; width: 160px; height: 160px; box-shadow: 0 8px 0 #af8c64; display: flex; align-items: center; justify-content: center; padding: 10px; margin: 0; flex-shrink: 0; transition: 0.1s; cursor: pointer; touch-action: manipulation; }
+        .slot-card.filled { border: 4px solid #6aa84f; background: #e6f0da; box-shadow: 0 8px 0 #4a7a3a; } .slot-card img { width: 130px; height: 130px; object-fit: contain; } .slot-placeholder { font-size: 3rem; color: #bb9b78; opacity: 0.5; }
+        .order-bottom { height: 30%; min-height: 150px; background: #e8d9c0; border-radius: 40px; padding: 15px; margin-top: 20px; display: flex; flex-wrap: wrap; gap: 15px; justify-content: center; align-items: center; }
+        .draggable-card { background: #fcf3e1; border: 4px solid #cfa776; border-radius: 30px; width: 140px; height: 140px; box-shadow: 0 8px 0 #af8c64; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 8px; flex-shrink: 0; transition: 0.1s; touch-action: manipulation; }
+        .draggable-card:active { transform: translateY(4px); box-shadow: 0 4px 0 #af8c64; } .draggable-card img { width: 110px; height: 110px; object-fit: contain; pointer-events: none; } .draggable-card.disabled { opacity: 0.3; pointer-events: none; }
+        .story-wheel-container { display: flex; flex-direction: column; align-items: center; gap: 30px; padding: 20px 0; } .wheel { position: relative; width: 500px; height: 500px; border-radius: 50%; box-shadow: 0 15px 25px rgba(0,0,0,0.5), 0 0 0 8px #e0c298, 0 0 0 12px #7c6045; background: #a58362; overflow: hidden; display: flex; }
+        .wheel-left { width: 60%; height: 100%; background: #c9a87c; border-radius: 100% 0 0 100% / 50%; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 15px; padding: 10px; box-shadow: inset -4px 0 8px rgba(0,0,0,0.2); position: relative; z-index: 2; }
+        .wheel-right { width: 40%; height: 100%; background: #b2916e; border-radius: 0 100% 100% 0 / 50%; display: flex; align-items: center; justify-content: center; box-shadow: inset 4px 0 8px rgba(0,0,0,0.2); position: relative; z-index: 2; }
+        .wheel-left .images-row { display: flex; gap: 25px; justify-content: center; align-items: center; } .wheel-left .images-row img { width: 140px; height: 140px; object-fit: contain; filter: drop-shadow(2px 4px 4px rgba(0,0,0,0.3)); }
+        .curve-title { display: flex; justify-content: center; gap: 2px; margin-top: 5px; } .curve-title span { display: inline-block; font-size: 2.2rem; font-weight: 800; color: #4f2f1a; text-shadow: 2px 2px 0 #e7cba5; transform-origin: center bottom; }
+        .curve-title span:nth-child(1) { transform: rotate(-8deg) translateY(2px); } .curve-title span:nth-child(2) { transform: rotate(-5deg) translateY(1px); } .curve-title span:nth-child(3) { transform: rotate(-2deg); } .curve-title span:nth-child(4) { transform: rotate(1deg); } .curve-title span:nth-child(5) { transform: rotate(4deg) translateY(1px); } .curve-title span:nth-child(6) { transform: rotate(7deg) translateY(2px); } .curve-title span:nth-child(7) { transform: rotate(10deg) translateY(3px); }
+        .wheel-right .animal-spot { width: 140px; height: 140px; background: rgba(255,255,240,0.3); border-radius: 50%; display: flex; align-items: center; justify-content: center; border: 3px dashed #ffd58c; } .wheel-right .animal-spot img { width: 120px; height: 120px; object-fit: contain; } .wheel-right .animal-spot span { font-size: 3rem; color: #5a3e2b; opacity: 0.7; }
+        .wheel::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-radius: 50%; background: conic-gradient(from 0deg, #c9a87c 0deg 216deg, #b2916e 216deg 360deg); opacity: 0.6; z-index: 1; transition: transform 0.1s; pointer-events: none; }
+        .wheel.spinning::before { animation: spin 3s linear infinite; } @keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }
+        .story-start-btn { background: #c9a87c; border: none; width: 90px; height: 90px; border-radius: 50%; box-shadow: 0 8px 0 #7a5d44, 0 10px 20px rgba(0,0,0,0.3); cursor: pointer; transition: 0.1s linear; border: 3px solid #fbe6b0; display: flex; align-items: center; justify-content: center; animation: buttonGlow 2s infinite; padding: 0; margin: 0 auto; }
+        .story-start-btn:active { transform: translateY(8px); box-shadow: 0 0 0 #7a5d44, 0 5px 15px rgba(0,0,0,0.3); } .story-start-btn::after { content: ""; display: block; width: 0; height: 0; border-left: 25px solid #4f3a28; border-top: 18px solid transparent; border-bottom: 18px solid transparent; margin-left: 6px; }
+        .line-canvas { position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 10; }
+        .time-mask { position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0, 0, 0, 0.85); pointer-events: auto; z-index: 20; -webkit-mask: radial-gradient(circle 80px at var(--x) var(--y), transparent 0%, black 100%); mask: radial-gradient(circle 80px at var(--x) var(--y), transparent 0%, black 100%); cursor: none; }
+        .time-magnifier { position: absolute; width: 100px; height: 100px; pointer-events: none; z-index: 25; transform: translate(-50%, -50%); background: rgba(255, 255, 255, 0.3); border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 20px rgba(255, 255, 255, 0.6); display: flex; align-items: flex-start; justify-content: flex-end; padding: 8px; font-size: 2.8rem; color: white; backdrop-filter: blur(1px); line-height: 1; }
+        @media (max-width: 1000px) { .game-card { width: 160px; height: 160px; } .animal-img, .fruit-img { width: 120px; height: 120px; } .game-card .fruit-multiple img { width: 55px; height: 55px; } .game-card .digit-card { font-size: 4rem; } .clock-emoji { font-size: 3.5rem; } .clock-time { font-size: 1.2rem; } .slot-card { width: 140px; height: 140px; } .draggable-card { width: 120px; height: 120px; } .slot-card img { width: 100px; height: 100px; } .draggable-card img { width: 90px; height: 90px; } .wheel { width: 400px; height: 400px; } .wheel-left .images-row img { width: 100px; height: 100px; } .curve-title span { font-size: 1.8rem; } .wheel-right .animal-spot { width: 120px; height: 120px; } .wheel-right .animal-spot img { width: 100px; height: 100px; } .time-magnifier { width: 80px; height: 80px; font-size: 2.2rem; } .pip-video { width: 180px; } }
+        @media (max-width: 850px) { .left-panel, .right-panel { width: 100%; } .left-panel { border-right: none; border-bottom: 5px solid #e6cdab; flex-direction: row; flex-wrap: wrap; } .nav-item { flex: 1 1 auto; min-height: auto; white-space: normal; font-size: 1.1rem; } .tv-set { width: 95vw; } .start-card { flex-direction: column; } .octopus-image { flex: none; width: 60%; max-width: 300px; } .right-content { flex: none; width: 100%; } .right-content h1 { font-size: 2rem; white-space: nowrap; } .pip-container { flex-direction: column; align-items: flex-start; } .pip-video { width: 100%; } }
+        @media (max-width: 600px) { .game-card { width: 130px; height: 130px; } .animal-img, .fruit-img { width: 90px; height: 90px; } .slot-card, .draggable-card { width: 110px; height: 110px; } .slot-card img, .draggable-card img { width: 80px; height: 80px; } .instruction-text { font-size: 1rem; } .game-header { font-size: 1.6rem; } .nav-item { font-size: 0.9rem; padding: 8px 4px; } .wheel { width: 300px; height: 300px; } .wheel-left .images-row img { width: 70px; height: 70px; } .curve-title span { font-size: 1.2rem; } .story-start-btn { width: 70px; height: 70px; } .right-panel { padding: 16px; } .reset-btn { font-size: 1.2rem; padding: 10px 20px; } }
+        @media (max-width: 480px) { .game-card { width: 110px; height: 110px; } .animal-img, .fruit-img { width: 70px; height: 70px; } .slot-card, .draggable-card { width: 90px; height: 90px; } .slot-card img, .draggable-card img { width: 60px; height: 60px; } .game-card .fruit-multiple img { width: 40px; height: 40px; } .game-card .digit-card { font-size: 2.5rem; } .clock-emoji { font-size: 2rem; } .clock-time { font-size: 0.8rem; } .start-card { padding: 20px; } .right-content h1 { font-size: 1.6rem; white-space: normal; text-align: center; } .octopus-image { width: 80%; } }
+    </style>
+    <script>
+        var _hmt = _hmt || [];
+        (function() {
+            var hm = document.createElement("script");
+            hm.src = "https://hm.baidu.com/hm.js?b6afe57c989a4a35a4d13bb9cdc2d41b";
+            var s = document.getElementsByTagName("script")[0];
+            s.parentNode.insertBefore(hm, s);
+        })();
+    </script>
+</head>
+<body>
+    <audio id="bgMusic" loop>
+        <source src="media/audio/background.mp3" type="audio/mpeg">
+    </audio>
+
+    <div id="start-screen">
+        <div class="bg-star star1">⭐</div><div class="bg-star star2">✨</div><div class="bg-star star3">🌟</div><div class="bg-star star4">💫</div>
+        <div class="bg-circle circle1"></div><div class="bg-circle circle2"></div><div class="bg-circle circle3"></div>
+        <div class="bg-dot dot1"></div><div class="bg-dot dot2"></div><div class="bg-dot dot3"></div><div class="bg-dot dot4"></div>
+        <div class="start-card">
+            <div class="octopus-image" id="octopusImg"><img src="media/images/zhangyu.png" alt="章鱼先生" style="width:100%; height:100%; object-fit:cover;"></div>
+            <div class="right-content"><h1>章鱼先生的生日派对</h1><p>绘本拓展互动游戏</p><button class="icon-play-btn" id="startBtn"></button></div>
+        </div>
+    </div>
+
+    <div id="tv-page">
+        <div class="tv-set">
+            <div class="tv-antenna"></div>
+            <div class="tv-screen">
+                <div class="video-container">
+                    <video controls poster="media/images/cover.jpg">
+                        <source src="media/video/zhangyu_birthday.mp4" type="video/mp4">
+                    </video>
+                </div>
+            </div>
+            <div class="tv-controls"><div class="knob"></div><div class="knob"></div><button class="enter-btn" id="enterGameBtn">进入游戏</button></div>
+        </div>
+    </div>
+
+    <div id="game-interface">
+        <div class="left-panel">
+            <div class="nav-item active" data-panel="fruit"><span>🍎</span> 水果配配对</div>
+            <div class="nav-item" data-panel="order"><span>🐾</span> 排队小达人</div>
+            <div class="nav-item" data-panel="number"><span>🔢</span> 数量我知道</div>
+            <div class="nav-item" data-panel="time"><span>⏰</span> 时间小侦探</div>
+            <div class="nav-item" data-panel="story"><span>📖</span> 转盘讲故事</div>
+        </div>
+        <div class="right-panel" id="rightPanel">
+            <div class="game-header"><span id="gameHeader">水果配配对</span><button class="back-btn" id="backToTvBtn">返回绘本</button></div>
+            <div class="pip-container">
+                <video class="pip-video" id="pipVideo" controls loop><source src="media/video/zhangyu_birthday.mp4" type="video/mp4"></video>
+                <div class="pip-info">
+                    <div class="pip-title">🎬 派对回顾</div>
+                    <div class="pip-controls">
+                        <button class="pip-btn" data-action="play">▶</button>
+                        <button class="pip-btn" data-action="pause">⏸</button>
+                        <button class="pip-btn volume" data-action="volume-up">🔊+</button>
+                        <button class="pip-btn volume" data-action="volume-down">🔊-</button>
+                    </div>
+                </div>
+            </div>
+            <div class="game-area" id="gameArea"></div>
+        </div>
+    </div>
+    <div class="confetti-container" id="confettiContainer"></div>
+
+    <script>
+        (function() {
+            // ---------- 音频上下文 ----------
+            let audioCtx = null;
+            function initAudio() {
+                if (audioCtx) return;
+                audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+            }
+            function playBeep(freq, duration, type = 'sine', vol = 0.2) {
+                if (!audioCtx) return;
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type;
+                osc.frequency.value = freq;
+                gain.gain.value = vol;
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            }
+            function playClickSound() {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => playBeep(700, 0.08, 'sine', 0.15));
+                } else {
+                    playBeep(700, 0.08, 'sine', 0.15);
+                }
+            }
+            function playCorrectSound() {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => {
+                        playBeep(600, 0.1, 'sine', 0.15);
+                        setTimeout(() => playBeep(800, 0.1, 'sine', 0.15), 100);
+                    });
+                } else {
+                    playBeep(600, 0.1, 'sine', 0.15);
+                    setTimeout(() => playBeep(800, 0.1, 'sine', 0.15), 100);
+                }
+            }
+            function playWrongSound() {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => playBeep(300, 0.15, 'sawtooth', 0.15));
+                } else {
+                    playBeep(300, 0.15, 'sawtooth', 0.15);
+                }
+            }
+            function playWinSound() {
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => {
+                        playBeep(600, 0.15, 'sine', 0.2);
+                        setTimeout(() => playBeep(800, 0.15, 'sine', 0.2), 150);
+                        setTimeout(() => playBeep(1000, 0.3, 'sine', 0.2), 300);
+                    });
+                } else {
+                    playBeep(600, 0.15, 'sine', 0.2);
+                    setTimeout(() => playBeep(800, 0.15, 'sine', 0.2), 150);
+                    setTimeout(() => playBeep(1000, 0.3, 'sine', 0.2), 300);
+                }
+            }
+            function startConfetti() {
+                const container = document.getElementById('confettiContainer');
+                container.innerHTML = '';
+                const emojis = ['🎉', '✨', '🌸', '🎊', '🌟', '💫', '🦑', '🐙', '🍰', '🎂'];
+                for (let i = 0; i < 30; i++) {
+                    const confetti = document.createElement('div');
+                    confetti.className = 'confetti';
+                    confetti.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+                    confetti.style.left = Math.random() * 100 + '%';
+                    confetti.style.animationDuration = (Math.random() * 2 + 2) + 's';
+                    confetti.style.fontSize = (Math.random() * 1.5 + 1.5) + 'rem';
+                    confetti.style.opacity = Math.random() * 0.8 + 0.2;
+                    confetti.style.animationDelay = Math.random() * 0.5 + 's';
+                    container.appendChild(confetti);
+                }
+                setTimeout(() => { container.innerHTML = ''; }, 5000);
+            }
+
+            const bgMusic = document.getElementById('bgMusic');
+            let musicStarted = false;
+            function startBackgroundMusic() {
+                if (!musicStarted) {
+                    bgMusic.volume = 0.1;
+                    bgMusic.play().catch(e => console.log('背景音乐播放失败:', e));
+                    musicStarted = true;
+                }
+            }
+
+            const startScreen = document.getElementById('start-screen');
+            const tvPage = document.getElementById('tv-page');
+            const gameInterface = document.getElementById('game-interface');
+            const startBtn = document.getElementById('startBtn');
+            const octopusImg = document.getElementById('octopusImg');
+            const enterGameBtn = document.getElementById('enterGameBtn');
+            const backToTvBtn = document.getElementById('backToTvBtn');
+            const navItems = document.querySelectorAll('#game-interface .nav-item');
+            const gameHeader = document.getElementById('gameHeader');
+            const gameArea = document.getElementById('gameArea');
+
+            function shuffleArray(arr) {
+                for (let i = arr.length - 1; i > 0; i--) {
+                    const j = Math.floor(Math.random() * (i + 1));
+                    [arr[i], arr[j]] = [arr[j], arr[i]];
+                }
+                return arr;
+            }
+
+            function checkAllMatched(panel) {
+                const container = gameArea;
+                const matchedCards = container.querySelectorAll('.game-card.matched');
+                const totalPairs = 5;
+                if (matchedCards.length === totalPairs * 2) {
+                    let msg = document.createElement('div');
+                    msg.className = 'congrats-message';
+                    msg.innerText = '🎉 恭喜你！全部配对正确！ 🎉';
+                    if (!container.querySelector('.congrats-message')) {
+                        container.prepend(msg);
+                    }
+                    backToTvBtn.classList.add('highlight');
+                    playWinSound();
+                    startConfetti();
+                } else {
+                    backToTvBtn.classList.remove('highlight');
+                    const oldMsg = container.querySelector('.congrats-message');
+                    if (oldMsg) oldMsg.remove();
+                }
+            }
+
+            // ========== 水果配配对（支持触摸拖拽） ==========
+            function renderFruitGame() {
+                let animals = [{ id: '0', img: 'media/images/animal_spider.png' },{ id: '1', img: 'media/images/animal_bear.png' },{ id: '2', img: 'media/images/animal_pig.png' },{ id: '3', img: 'media/images/animal_mouse.png' },{ id: '4', img: 'media/images/animal_zebra.png' }];
+                let fruits = [{ id: '0', img: 'media/images/fruit_blueberry.png' },{ id: '1', img: 'media/images/fruit_pineapple.png' },{ id: '2', img: 'media/images/fruit_pomegranate.png' },{ id: '3', img: 'media/images/fruit_kiwi.png' },{ id: '4', img: 'media/images/fruit_watermelon.png' }];
+                animals = shuffleArray(animals); fruits = shuffleArray(fruits);
+                return `<div class="instruction-text">点击动物，按住鼠标/手指拖动到对应的水果上连线吧</div>
+                        <div class="row-container" id="fruit-animals">${animals.map(a => `<div class="game-card" data-type="animal" data-id="${a.id}"><img src="${a.img}" class="animal-img" alt="animal"></div>`).join('')}</div>
+                        <div class="row-container" id="fruit-fruits">${fruits.map(f => `<div class="game-card" data-type="fruit" data-id="${f.id}"><img src="${f.img}" class="fruit-img" alt="fruit"></div>`).join('')}</div>
+                        <div class="flex-center"><button class="reset-btn" id="resetFruit">重新配对</button></div>`;
+            }
+
+            function attachFruitEvents() {
+                const container = gameArea;
+                const animals = container.querySelectorAll('.game-card[data-type="animal"]');
+                let dragging = false, startCard = null, startX = 0, startY = 0, canvas = null, ctx = null;
+                function createCanvas() { canvas = document.createElement('canvas'); canvas.className = 'line-canvas'; canvas.width = container.offsetWidth; canvas.height = container.offsetHeight; canvas.style.width = container.offsetWidth + 'px'; canvas.style.height = container.offsetHeight + 'px'; container.appendChild(canvas); ctx = canvas.getContext('2d'); }
+                function removeCanvas() { if(canvas){ canvas.remove(); canvas = null; ctx = null; } }
+                function drawLine(x1,y1,x2,y2) { if(!ctx) return; ctx.clearRect(0,0,canvas.width,canvas.height); ctx.beginPath(); ctx.moveTo(x1,y1); ctx.lineTo(x2,y2); ctx.strokeStyle='#ff4d4d'; ctx.lineWidth=4; ctx.stroke(); }
+                function getCardCenter(card){ const rect=card.getBoundingClientRect(); const containerRect=container.getBoundingClientRect(); return { x: rect.left+rect.width/2-containerRect.left, y: rect.top+rect.height/2-containerRect.top }; }
+
+                // 鼠标事件
+                animals.forEach(animal=>{
+                    animal.addEventListener('mousedown',(e)=>{
+                        e.preventDefault(); if(animal.classList.contains('matched')) return; removeCanvas(); dragging=true; startCard=animal; const center=getCardCenter(animal); startX=center.x; startY=center.y; createCanvas();
+                    });
+                });
+                container.addEventListener('mousemove',(e)=>{ if(!dragging||!startCard||!canvas) return; const rect=container.getBoundingClientRect(); const mouseX=e.clientX-rect.left, mouseY=e.clientY-rect.top; drawLine(startX,startY,mouseX,mouseY); });
+                container.addEventListener('mouseup',(e)=>{
+                    if(!dragging||!startCard){ removeCanvas(); dragging=false; startCard=null; return; }
+                    const target=document.elementFromPoint(e.clientX,e.clientY);
+                    const fruitCard=target?.closest('.game-card[data-type="fruit"]');
+                    if(fruitCard && !fruitCard.classList.contains('matched') && !startCard.classList.contains('matched')){
+                        if(startCard.dataset.id===fruitCard.dataset.id){
+                            playCorrectSound(); startCard.classList.add('celebrate'); fruitCard.classList.add('celebrate');
+                            setTimeout(()=>{ startCard.classList.remove('celebrate'); fruitCard.classList.remove('celebrate'); },400);
+                            startCard.classList.add('matched'); fruitCard.classList.add('matched'); checkAllMatched('fruit');
+                        } else {
+                            playWrongSound(); fruitCard.classList.add('error-flash'); startCard.classList.add('error-flash');
+                            setTimeout(()=>{ fruitCard.classList.remove('error-flash'); startCard.classList.remove('error-flash'); },300);
+                        }
+                    }
+                    removeCanvas(); dragging=false; startCard=null;
+                });
+
+                // 触摸事件（手机）
+                let touchIdentifier = null;
+                animals.forEach(animal=>{
+                    animal.addEventListener('touchstart',(e)=>{
+                        e.preventDefault();
+                        if(animal.classList.contains('matched')) return;
+                        const touch = e.touches[0];
+                        touchIdentifier = touch.identifier;
+                        removeCanvas(); dragging=true; startCard=animal;
+                        const center=getCardCenter(animal);
+                        startX=center.x; startY=center.y;
+                        createCanvas();
+                    });
+                });
+                container.addEventListener('touchmove',(e)=>{
+                    if(!dragging||!startCard||!canvas) return;
+                    const touch = Array.from(e.touches).find(t => t.identifier === touchIdentifier);
+                    if(!touch) return;
+                    const rect=container.getBoundingClientRect();
+                    const touchX=touch.clientX-rect.left, touchY=touch.clientY-rect.top;
+                    drawLine(startX,startY,touchX,touchY);
+                    e.preventDefault();
+                });
+                container.addEventListener('touchend',(e)=>{
+                    if(!dragging||!startCard){ removeCanvas(); dragging=false; startCard=null; touchIdentifier=null; return; }
+                    const changed = Array.from(e.changedTouches).find(t => t.identifier === touchIdentifier);
+                    if(changed){
+                        const target = document.elementFromPoint(changed.clientX, changed.clientY);
+                        const fruitCard = target?.closest('.game-card[data-type="fruit"]');
+                        if(fruitCard && !fruitCard.classList.contains('matched') && !startCard.classList.contains('matched')){
+                            if(startCard.dataset.id===fruitCard.dataset.id){
+                                playCorrectSound(); startCard.classList.add('celebrate'); fruitCard.classList.add('celebrate');
+                                setTimeout(()=>{ startCard.classList.remove('celebrate'); fruitCard.classList.remove('celebrate'); },400);
+                                startCard.classList.add('matched'); fruitCard.classList.add('matched'); checkAllMatched('fruit');
+                            } else {
+                                playWrongSound(); fruitCard.classList.add('error-flash'); startCard.classList.add('error-flash');
+                                setTimeout(()=>{ fruitCard.classList.remove('error-flash'); startCard.classList.remove('error-flash'); },300);
+                            }
+                        }
+                    }
+                    removeCanvas(); dragging=false; startCard=null; touchIdentifier=null;
+                });
+
+                const resetBtn=document.getElementById('resetFruit'); if(resetBtn) resetBtn.addEventListener('click',()=>{ playClickSound(); renderPanel('fruit'); });
+            }
+
+            // ========== 数量我知道 ==========
+            function renderNumberGame() {
+                let quantities = [{ id:'0', imgs:['media/images/fruit_blueberry.png'] },{ id:'1', imgs:['media/images/fruit_pineapple.png','media/images/fruit_pineapple.png'] },{ id:'2', imgs:['media/images/fruit_pomegranate.png','media/images/fruit_pomegranate.png','media/images/fruit_pomegranate.png'] },{ id:'3', imgs:['media/images/fruit_kiwi.png','media/images/fruit_kiwi.png','media/images/fruit_kiwi.png','media/images/fruit_kiwi.png'] },{ id:'4', imgs:['media/images/fruit_watermelon.png','media/images/fruit_watermelon.png','media/images/fruit_watermelon.png','media/images/fruit_watermelon.png','media/images/fruit_watermelon.png'] }];
+                let digits = [{ id:'0', text:'1️⃣' },{ id:'1', text:'2️⃣' },{ id:'2', text:'3️⃣' },{ id:'3', text:'4️⃣' },{ id:'4', text:'5️⃣' }];
+                quantities=shuffleArray(quantities); digits=shuffleArray(digits);
+                return `<div class="instruction-text">把水果数量与对应数字配一配吧</div>
+                        <div class="row-container" id="quantity-items">${quantities.map(q=>`<div class="game-card" data-type="quantity" data-id="${q.id}"><div class="fruit-multiple">${q.imgs.map(src=>`<img src="${src}" class="fruit-img">`).join('')}</div></div>`).join('')}</div>
+                        <div class="row-container" id="digit-items">${digits.map(d=>`<div class="game-card" data-type="digit" data-id="${d.id}"><span class="digit-card">${d.text}</span></div>`).join('')}</div>
+                        <div class="flex-center"><button class="reset-btn" id="resetNumber">重新配对</button></div>`;
+            }
+            function attachNumberEvents() {
+                const container = gameArea; let activeQuantity=null, activeDigit=null;
+                function clearActive(){ container.querySelectorAll('.game-card.active').forEach(c=>c.classList.remove('active')); activeQuantity=null; activeDigit=null; }
+                function attemptPair(q,d){
+                    if(q.dataset.id===d.dataset.id){ playCorrectSound(); q.classList.add('celebrate'); d.classList.add('celebrate'); setTimeout(()=>{ q.classList.remove('celebrate'); d.classList.remove('celebrate'); },400); q.classList.add('matched'); d.classList.add('matched'); checkAllMatched('number'); }
+                    else { playWrongSound(); q.classList.add('error-flash'); d.classList.add('error-flash'); setTimeout(()=>{ q.classList.remove('error-flash'); d.classList.remove('error-flash'); },300); }
+                    clearActive();
+                }
+                container.addEventListener('click',(e)=>{
+                    const card=e.target.closest('.game-card'); if(!card||card.classList.contains('matched')) return;
+                    const type=card.dataset.type; card.classList.remove('error-flash');
+                    if(type==='quantity'){ if(activeDigit) attemptPair(card,activeDigit); else { clearActive(); card.classList.add('active'); activeQuantity=card; } }
+                    else if(type==='digit'){ if(activeQuantity) attemptPair(activeQuantity,card); else { clearActive(); card.classList.add('active'); activeDigit=card; } }
+                });
+                const resetBtn=document.getElementById('resetNumber'); if(resetBtn) resetBtn.addEventListener('click',()=>{ playClickSound(); renderPanel('number'); });
+            }
+
+            // ========== 时间小侦探（增强触摸跟随） ==========
+            function renderTimeGame() {
+                const animals = [{ id:'0', img:'media/images/animal_spider.png' },{ id:'1', img:'media/images/animal_bear.png' },{ id:'2', img:'media/images/animal_pig.png' },{ id:'3', img:'media/images/animal_mouse.png' },{ id:'4', img:'media/images/animal_zebra.png' }];
+                const clocks = [{ id:'0', emoji:'🕑', time:'2:00' },{ id:'1', emoji:'🕒', time:'3:00' },{ id:'2', emoji:'🕓', time:'4:00' },{ id:'3', emoji:'🕔', time:'5:00' },{ id:'4', emoji:'🕕', time:'6:00' }];
+                return `<div class="instruction-text">用放大镜看一看，小动物们几点到达？</div>
+                        <div class="row-container" id="time-animals">${animals.map(a=>`<div class="game-card" data-type="timeAnimal" data-id="${a.id}"><img src="${a.img}" class="animal-img" alt="animal"></div>`).join('')}</div>
+                        <div class="row-container" id="time-clocks">${clocks.map(c=>`<div class="game-card" data-type="timeClock" data-id="${c.id}"><div class="clock-card-content"><span class="clock-emoji">${c.emoji}</span><span class="clock-time">${c.time}</span></div></div>`).join('')}</div>`;
+            }
+            function attachTimeEvents() {
+                const container = gameArea; container.style.position='relative';
+                const mask=document.createElement('div'); mask.className='time-mask'; container.appendChild(mask);
+                const magnifier=document.createElement('div'); magnifier.className='time-magnifier'; magnifier.textContent='🔍'; container.appendChild(magnifier);
+                const rect=container.getBoundingClientRect(); const cx=rect.width/2, cy=rect.height/2;
+                mask.style.setProperty('--x',cx+'px'); mask.style.setProperty('--y',cy+'px'); magnifier.style.left=cx+'px'; magnifier.style.top=cy+'px'; magnifier.style.display='flex';
+                function updatePosition(x,y){
+                    const r=container.getBoundingClientRect();
+                    let nx=Math.max(0,Math.min(r.width,x));
+                    let ny=Math.max(0,Math.min(r.height,y));
+                    mask.style.setProperty('--x',nx+'px');
+                    mask.style.setProperty('--y',ny+'px');
+                    magnifier.style.left=nx+'px';
+                    magnifier.style.top=ny+'px';
+                }
+                container.addEventListener('mousemove',(e)=>{ const r=container.getBoundingClientRect(); updatePosition(e.clientX-r.left, e.clientY-r.top); });
+                container.addEventListener('mouseenter',()=>{ magnifier.style.display='flex'; });
+                container.addEventListener('mouseleave',()=>{ magnifier.style.display='none'; });
+                container.addEventListener('touchmove',(e)=>{ e.preventDefault(); const touch=e.touches[0]; const r=container.getBoundingClientRect(); updatePosition(touch.clientX-r.left, touch.clientY-r.top); });
+                container.addEventListener('touchstart',()=>{ magnifier.style.display='flex'; });
+                container.addEventListener('touchend',()=>{ magnifier.style.display='none'; });
+            }
+
+            // ========== 排队小达人（改用点击配对，兼容手机） ==========
+            const CORRECT_ORDER = ['spider', 'bear', 'pig', 'mouse', 'zebra', 'turtle'];
+            const ANIMALS = [{ id:'bear', img:'media/images/animal_bear_family.png', name:'熊一家' },{ id:'pig', img:'media/images/animal_pig_family.png', name:'小猪一家' },{ id:'mouse', img:'media/images/animal_mouse_family.png', name:'老鼠一家' },{ id:'zebra', img:'media/images/animal_zebra_family.png', name:'斑马一家' },{ id:'turtle', img:'media/images/animal_turtle.png', name:'乌龟' }];
+            function renderOrderGame() {
+                let slots = [];
+                for(let i=0;i<6;i++){ if(i===0) slots.push(`<div class="slot-card filled" data-index="0"><img src="media/images/animal_spider.png" alt="蜘蛛"></div>`); else slots.push(`<div class="slot-card" data-index="${i}" data-filled="false"><span class="slot-placeholder">?</span></div>`); }
+                const shuffledAnimals=shuffleArray([...ANIMALS]);
+                return `<div class="instruction-text">点击下方动物，再点击上方空位，按正确顺序排队吧。</div><div class="order-top"><div class="order-slots" id="order-slots">${slots.join('')}</div></div><div class="order-bottom" id="order-bottom">${shuffledAnimals.map(animal=>`<div class="draggable-card" data-id="${animal.id}" data-name="${animal.name}"><img src="${animal.img}" alt="${animal.name}"></div>`).join('')}</div><div class="flex-center"><button class="reset-btn" id="resetOrder">重新排队</button></div>`;
+            }
+            function attachOrderEvents() {
+                const slots = document.querySelectorAll('.slot-card[data-index]:not([data-index="0"])');
+                const draggables = document.querySelectorAll('.draggable-card');
+                let selectedAnimal = null;
+
+                function clearSelected() {
+                    if(selectedAnimal) selectedAnimal.classList.remove('active');
+                    selectedAnimal = null;
+                }
+
+                draggables.forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        if(card.classList.contains('disabled')) return;
+                        clearSelected();
+                        selectedAnimal = card;
+                        selectedAnimal.classList.add('active');
+                    });
+                });
+
+                slots.forEach(slot => {
+                    slot.addEventListener('click', (e) => {
+                        if(!selectedAnimal) {
+                            playWrongSound();
+                            slot.classList.add('error-flash');
+                            setTimeout(()=>slot.classList.remove('error-flash'),300);
+                            return;
+                        }
+                        if(slot.dataset.filled === 'true') {
+                            playWrongSound();
+                            slot.classList.add('error-flash');
+                            setTimeout(()=>slot.classList.remove('error-flash'),300);
+                            return;
+                        }
+                        const draggedId = selectedAnimal.dataset.id;
+                        const slotIndex = parseInt(slot.dataset.index);
+                        const correctId = CORRECT_ORDER[slotIndex];
+                        if(draggedId === correctId) {
+                            playCorrectSound();
+                            const animalImg = ANIMALS.find(a=>a.id===draggedId).img;
+                            slot.innerHTML = `<img src="${animalImg}" alt="${draggedId}">`;
+                            slot.classList.add('filled');
+                            slot.dataset.filled = 'true';
+                            selectedAnimal.classList.add('disabled');
+                            selectedAnimal.style.pointerEvents = 'none';
+                            clearSelected();
+                            const filledSlots = document.querySelectorAll('.slot-card[data-filled="true"]');
+                            if(filledSlots.length === 5) {
+                                let msg = document.createElement('div');
+                                msg.className = 'congrats-message';
+                                msg.innerText = '🎉 恭喜你！排队顺序正确！ 🎉';
+                                if(!gameArea.querySelector('.congrats-message')) gameArea.prepend(msg);
+                                backToTvBtn.classList.add('highlight');
+                                playWinSound();
+                                startConfetti();
+                            }
+                        } else {
+                            playWrongSound();
+                            slot.classList.add('error-flash');
+                            setTimeout(()=>slot.classList.remove('error-flash'),300);
+                        }
+                    });
+                });
+
+                const resetBtn = document.getElementById('resetOrder');
+                if(resetBtn) resetBtn.addEventListener('click',()=>{ playClickSound(); renderPanel('order'); });
+            }
+
+            // ========== 转盘讲故事 ==========
+            const STORY_ANIMALS = [{ id:'spider', img:'media/images/animal_spider.png', name:'蜘蛛' },{ id:'bear', img:'media/images/animal_bear_family.png', name:'熊一家' },{ id:'pig', img:'media/images/animal_pig_family.png', name:'小猪一家' },{ id:'mouse', img:'media/images/animal_mouse_family.png', name:'老鼠一家' },{ id:'zebra', img:'media/images/animal_zebra_family.png', name:'斑马一家' },{ id:'turtle', img:'media/images/animal_turtle.png', name:'乌龟' }];
+            function renderStoryGame() {
+                return `<div class="instruction-text">转一转，一起说说他们的故事吧！</div><div class="story-wheel-container"><div class="wheel" id="storyWheel"><div class="wheel-left"><div class="images-row"><img src="media/images/zhangyu.png" alt="章鱼先生"><img src="media/images/cake.png" alt="蛋糕" onerror="this.style.display='none'"></div><div class="curve-title"><span>章</span><span>鱼</span><span>先</span><span>生</span><span>过</span><span>生</span><span>日</span></div></div><div class="wheel-right"><div class="animal-spot" id="storyAnimalSpot"><span>?</span></div></div></div><button class="story-start-btn" id="storyStartBtn"></button></div>`;
+            }
+            function attachStoryEvents() {
+                const wheel=document.getElementById('storyWheel'); const startBtn=document.getElementById('storyStartBtn'); const spot=document.getElementById('storyAnimalSpot'); let spinTimer=null;
+                if(!wheel||!startBtn||!spot) return;
+                startBtn.addEventListener('click',()=>{ playClickSound(); if(spinTimer) clearTimeout(spinTimer); wheel.classList.remove('spinning'); void wheel.offsetWidth; wheel.classList.add('spinning'); spinTimer=setTimeout(()=>{ wheel.classList.remove('spinning'); spinTimer=null; const randomIndex=Math.floor(Math.random()*STORY_ANIMALS.length); const animal=STORY_ANIMALS[randomIndex]; spot.innerHTML=`<img src="${animal.img}" alt="${animal.name}" style="width:100%; height:100%; object-fit:contain;">`; playCorrectSound(); },3000); });
+            }
+
+            // 渲染面板主函数
+            function renderPanel(panel) {
+                if(panel==='fruit'){ gameHeader.innerText='🍎 水果配配对'; gameArea.innerHTML=renderFruitGame(); attachFruitEvents(); }
+                else if(panel==='order'){ gameHeader.innerText='🐾 排队小达人'; gameArea.innerHTML=renderOrderGame(); setTimeout(()=>attachOrderEvents(),0); }
+                else if(panel==='number'){ gameHeader.innerText='🔢 数量我知道'; gameArea.innerHTML=renderNumberGame(); attachNumberEvents(); }
+                else if(panel==='time'){ gameHeader.innerText='⏰ 时间小侦探'; gameArea.innerHTML=renderTimeGame(); setTimeout(()=>attachTimeEvents(),0); }
+                else if(panel==='story'){ gameHeader.innerText='📖 转盘讲故事'; gameArea.innerHTML=renderStoryGame(); setTimeout(()=>attachStoryEvents(),0); }
+                backToTvBtn.classList.remove('highlight');
+            }
+
+            navItems.forEach(item=>{
+                item.addEventListener('click',()=>{ playClickSound(); const panel=item.dataset.panel; navItems.forEach(n=>n.classList.remove('active')); item.classList.add('active'); renderPanel(panel); });
+            });
+
+            startBtn.addEventListener('click', () => {
+                initAudio();
+                playClickSound();
+                startScreen.style.opacity = '0';
+                setTimeout(() => {
+                    startScreen.style.display = 'none';
+                    tvPage.classList.add('show');
+                }, 400);
+            });
+
+            enterGameBtn.addEventListener('click', () => {
+                startBackgroundMusic();
+                playClickSound();
+                tvPage.classList.remove('show');
+                gameInterface.classList.add('show');
+                navItems.forEach(n => n.classList.remove('active'));
+                document.querySelector('[data-panel="fruit"]').classList.add('active');
+                renderPanel('fruit');
+            });
+
+            backToTvBtn.addEventListener('click', () => {
+                playClickSound();
+                gameInterface.classList.remove('show');
+                tvPage.classList.add('show');
+            });
+
+            octopusImg.addEventListener('click', (e) => {
+                e.stopPropagation();
+                initAudio();
+                if (audioCtx.state === 'suspended') {
+                    audioCtx.resume().then(() => {
+                        playBeep(600, 0.1, 'sine', 0.15);
+                        setTimeout(() => playBeep(800, 0.1, 'sine', 0.15), 50);
+                    });
+                } else {
+                    playBeep(600, 0.1, 'sine', 0.15);
+                    setTimeout(() => playBeep(800, 0.1, 'sine', 0.15), 50);
+                }
+                octopusImg.style.transform = 'scale(0.9)';
+                setTimeout(() => { octopusImg.style.transform = ''; }, 150);
+            });
+
+            const pipVideo = document.getElementById('pipVideo');
+            if(pipVideo){
+                const pipBtns = document.querySelectorAll('.pip-btn');
+                pipBtns.forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const action = btn.getAttribute('data-action');
+                        if(action === 'play') pipVideo.play();
+                        else if(action === 'pause') pipVideo.pause();
+                        else if(action === 'volume-up') pipVideo.volume = Math.min(1, pipVideo.volume+0.1);
+                        else if(action === 'volume-down') pipVideo.volume = Math.max(0, pipVideo.volume-0.1);
+                    });
+                });
+            }
+
+            gameInterface.classList.remove('show');
+            tvPage.classList.remove('show');
+        })();
+    </script>
+</body>
+</html>
